@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row gy-4">
+  <div class="col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h3 class="card-title">Analyze an Email</h3>
+        <form method="post" enctype="multipart/form-data">
+          <div class="mb-3">
+            <label for="email_file" class="form-label">Upload .eml file</label>
+            <input class="form-control" type="file" id="email_file" name="email_file" accept=".eml">
+          </div>
+          <div class="mb-3">
+            <label for="email_content" class="form-label">Or paste email content</label>
+            <textarea class="form-control" id="email_content" name="email_content" placeholder="Paste raw email text here"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Analyze Email</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    {% if analysis %}
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h3 class="card-title">Analysis Result</h3>
+        <p><strong>Result:</strong> <span class="badge bg-{{ 'danger' if analysis.result == 'PHISHING' else 'success' }}">{{ analysis.result }}</span></p>
+        <p><strong>Score:</strong> {{ analysis.score }}</p>
+        <p><strong>Risk Level:</strong> {{ analysis.risk_level }}</p>
+        <hr>
+        <h5>Why this email was flagged</h5>
+        {% if analysis.reasons %}
+          {% for item in analysis.reasons %}
+            <div class="alert alert-warning alert-reason">{{ item }}</div>
+          {% endfor %}
+        {% else %}
+          <p>No suspicious indicators detected. Review manually if needed.</p>
+        {% endif %}
+      </div>
+    </div>
+    {% else %}
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h3 class="card-title">Ready to scan</h3>
+        <p>Upload a .eml file or paste raw email content to classify phishing risk and review the explainable score.</p>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

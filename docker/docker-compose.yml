@@ -1,0 +1,13 @@
+version: '3.9'
+
+services:
+  phishguard:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "5000:5000"
+    volumes:
+      - ..:/app:cached
+    environment:
+      - FLASK_ENV=production

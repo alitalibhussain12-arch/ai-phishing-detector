@@ -1,0 +1,12 @@
+from flask import Flask
+from .config import Config
+from .routes import register_routes
+from ..api import register_api
+
+
+def create_app() -> Flask:
+    app = Flask(__name__, template_folder="templates", static_folder="static")
+    app.config.from_object(Config)
+    register_routes(app)
+    register_api(app)
+    return app

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=65.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phishguard-ai"
+version = "1.0.0"
+description = "PhishGuard AI phishing detection tool for Kali Linux."
+readme = "README.md"
+requires-python = ">=3.12"
+license = {text = "MIT"}
+keywords = ["phishing", "security", "email", "ai", "flask"]
+classifiers = [
+  "Programming Language :: Python :: 3.12",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: POSIX :: Linux"
+]
+
+[project.scripts]
+phishguard = "phishguard.cli.commands:main"

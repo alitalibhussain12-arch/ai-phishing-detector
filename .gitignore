@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.sqlite3
+.env
+.env.*
+venv/
+__MACOSX/
+.DS_Store
+phishguard/models/best_model.joblib
+phishguard/models/vectorizer.joblib
+phishguard/phishguard_history.db
